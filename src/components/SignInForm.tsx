@@ -13,6 +13,7 @@ interface SignInForm {
 export default function SignInForm() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
+  const [res, setRes] = React.useState<any>(null)
 
   const signInMutation = useMutation({
     mutationFn: (data: Parameters<typeof signIn>[0]) => signIn(data),
@@ -26,6 +27,9 @@ export default function SignInForm() {
         form.reset()
         queryClient.resetQueries()
         toast.success('Sign in Successful')
+        setRes(response)
+      } else {
+        setRes(response)
       }
     },
   })
@@ -46,7 +50,7 @@ export default function SignInForm() {
     <div className={`p-4 rounded`}>
       {signInMutation.isPending ? (
         'Signing in...'
-      ) : signInMutation.isSuccess ? (
+      ) : res ? (
         'Redirecting...'
       ) : (
         <div>
