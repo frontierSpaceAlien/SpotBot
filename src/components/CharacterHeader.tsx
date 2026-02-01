@@ -7,17 +7,20 @@ import Modern from '@/images/controlScheme/24px-SF6_Modern.png'
 interface CharacterHeaderProps {
   image: any
   character: string
+  control: (e: any) => void
 }
 
 export default function CharacterHeader({
   image,
   character,
+  control,
 }: CharacterHeaderProps) {
   const [changeControl, setControl] = useState(Classic)
 
   const handleControlChange = (e: any) => {
     setControl(e ? Modern : Classic)
     toast.success(`Changed control scheme to ${e ? 'Modern' : 'Classic'}`)
+    control(e)
   }
 
   return (

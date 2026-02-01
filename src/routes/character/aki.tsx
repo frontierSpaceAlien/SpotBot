@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import CharacterContent from '@/components/CharacterContent'
 import { normalsAKI } from '@/data/normalsData'
+import { modernAKI } from '@/data/modernNormals'
 import Aki from '@/images/character_aki_l.png'
 import { getTech } from '@/services/tech.api'
 
@@ -24,6 +26,11 @@ export const Route = createFileRoute('/character/aki')({
 
 function RouteComponent() {
   const data = Route.useLoaderData()
+  const [normalsChange, setNormalsChange] = useState(normalsAKI)
+
+  const controlScheme = (e: boolean) => {
+    setNormalsChange(e ? modernAKI : normalsAKI)
+  }
   const comboData = new Array()
   const okiData = new Array()
 
@@ -41,11 +48,12 @@ function RouteComponent() {
   return (
     <div>
       <CharacterContent
-        normals={normalsAKI}
+        normals={normalsChange}
         headerImg={Aki}
         character="A.K.I."
         combo={comboData}
         oki={okiData}
+        control={(e) => controlScheme(e)}
       />
     </div>
   )

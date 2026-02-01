@@ -10,6 +10,7 @@ interface CharacterContentProps {
   character: string
   combo: Array<any>
   oki: Array<any>
+  control: (e: boolean) => void
 }
 
 export default function CharacterContent({
@@ -18,10 +19,19 @@ export default function CharacterContent({
   character,
   combo,
   oki,
+  control,
 }: CharacterContentProps) {
+  const controlScheme = (e: boolean) => {
+    control(e)
+  }
+
   return (
     <div className="min-h-[calc(100vh-150px)] p-5 space-y-5 mx-auto max-w-7xl max-2xl:max-w-none max-2xl:mx-0">
-      <CharacterHeader image={headerImg} character={character} />
+      <CharacterHeader
+        image={headerImg}
+        character={character}
+        control={(e) => controlScheme(e)}
+      />
       <div className="flex flex-col lg:flex-row gap-5">
         <div className="flex flex-col gap-5">
           <TechBox

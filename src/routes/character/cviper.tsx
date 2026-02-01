@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import CharacterContent from '@/components/CharacterContent'
 import { normalsCViper } from '@/data/normalsData'
+import { modernCViper } from '@/data/modernNormals'
 import CViper from '@/images/character_cviper_l.png'
 import { getTech } from '@/services/tech.api'
 
@@ -24,6 +26,11 @@ export const Route = createFileRoute('/character/cviper')({
 
 function RouteComponent() {
   const data = Route.useLoaderData()
+  const [normalsChange, setNormalsChange] = useState(normalsCViper)
+
+  const controlScheme = (e: boolean) => {
+    setNormalsChange(e ? modernCViper : normalsCViper)
+  }
   const comboData = new Array()
   const okiData = new Array()
 
@@ -41,11 +48,12 @@ function RouteComponent() {
   return (
     <div>
       <CharacterContent
-        normals={normalsCViper}
+        normals={normalsChange}
         headerImg={CViper}
         character="C. Viper"
         combo={comboData}
         oki={okiData}
+        control={(e) => controlScheme(e)}
       />
     </div>
   )
