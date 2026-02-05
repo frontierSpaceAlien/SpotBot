@@ -7,6 +7,9 @@ import { fetchNewsForApp } from '@/services/steam.api'
 import LatestNews from '@/components/LatestNews'
 import PatchNotes from '@/components/PatchNotes'
 
+// ***! Initial landing page for unauthenticated users.
+// ***! Redirects to home page if authenticated.
+
 export const Route = createFileRoute('/')({
   beforeLoad: ({ context }) => {
     if (context.authState.isAuthenticated) {
@@ -17,7 +20,7 @@ export const Route = createFileRoute('/')({
 })
 
 function App() {
-  const { status, isPending, error, data } = useQuery({
+  const { isPending, error, data } = useQuery({
     queryKey: ['newsData'],
     queryFn: () => fetchNewsForApp(),
   })

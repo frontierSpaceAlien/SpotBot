@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import CharacterHeader from '@/components/CharacterHeader'
 import TechBox from '@/components/TechBox'
 import { comboColumns } from '@/components/table/ComboColumns'
@@ -11,6 +12,7 @@ interface CharacterContentProps {
   combo: Array<any>
   oki: Array<any>
   control: (e: boolean) => void
+  normalsToImage: (e: boolean) => void
 }
 
 export default function CharacterContent({
@@ -20,9 +22,20 @@ export default function CharacterContent({
   combo,
   oki,
   control,
+  normalsToImage,
 }: CharacterContentProps) {
+  const [notationString, setNotation] = useState('')
+
   const controlScheme = (e: boolean) => {
     control(e)
+  }
+
+  const notation = (buttonNotation: string) => {
+    setNotation(buttonNotation)
+  }
+
+  const normalsImage = (e: any) => {
+    normalsToImage(e)
   }
 
   return (
@@ -31,6 +44,8 @@ export default function CharacterContent({
         image={headerImg}
         character={character}
         control={(e) => controlScheme(e)}
+        notation={(e) => notation(e)}
+        normalsToImage={(e) => normalsImage(e)}
       />
       <div className="flex flex-col lg:flex-row gap-5">
         <div className="flex flex-col gap-5">
@@ -48,7 +63,7 @@ export default function CharacterContent({
           />
         </div>
         <div className="w-full md:flex-1">
-          <NormalsBox character={normals} />
+          <NormalsBox character={normals} notation={notationString} />
         </div>
       </div>
     </div>

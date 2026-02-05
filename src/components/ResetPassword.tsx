@@ -22,7 +22,6 @@ export default function ResetPassword() {
 
   window.addEventListener('beforeunload', async (e) => {
     if (isValidToken) {
-      console.log('user leaving page: ' + e)
       await signOut()
     }
   })
@@ -76,7 +75,6 @@ export default function ResetPassword() {
     },
     onError: (error) => {
       toast.error('Failed to reset password. Please try again.')
-      console.error('Reset password error:', error)
     },
   })
 

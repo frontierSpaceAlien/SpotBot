@@ -3,12 +3,11 @@ import AddIcon from '@mui/icons-material/Add'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import { useMutation } from '@tanstack/react-query'
+import { EditModal } from './modal/EditModal'
 import { RemoveModal } from './modal/RemoveModal'
 import TechBoxTable from '@/components/table/TechBoxTable'
 import { Modal } from '@/components/modal/Modal'
-import { EditModal } from './modal/EditModal'
-import { addTech, deleteTech } from '@/services/tech.api'
-import { editTech } from '@/services/tech.api'
+import { addTech, deleteTech, editTech } from '@/services/tech.api'
 
 interface TechBoxProps {
   boxTitle?: string
@@ -47,11 +46,7 @@ export default function TechBox({
   })
 
   function rowSelect(e: any) {
-    if (e !== '-1') {
-      setSelectedRow(false)
-    } else {
-      setSelectedRow(true)
-    }
+    setSelectedRow(e !== '-1' ? false : true)
   }
 
   function setFilter(e: any) {
@@ -117,7 +112,6 @@ export default function TechBox({
             >
               <AddIcon />
             </button>
-            {/* TODO add edit functionality */}
             <button
               className="cursor-pointer hover:scale-110 transition-transform"
               onClick={() => setEditOpen(true)}

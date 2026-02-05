@@ -5,6 +5,8 @@ import { normalsCammy } from '@/data/normalsData'
 import { modernCammy } from '@/data/modernNormals'
 import Cammy from '@/images/character_cammy_l.png'
 import { getTech } from '@/services/tech.api'
+import { normalsImageCammy } from '@/data/normalsDataImage'
+import { modernImageCammy } from '@/data/modernNormalsImage'
 
 export const Route = createFileRoute('/character/cammy')({
   component: RouteComponent,
@@ -29,9 +31,42 @@ function RouteComponent() {
   const comboData = new Array()
   const okiData = new Array()
   const [normalsChange, setNormalsChange] = useState(normalsCammy)
+  const [currIcon, setCurrIcon] = useState('')
+  const [trackControl, setTrackControl] = useState(false)
 
   const controlScheme = (e: boolean) => {
-    setNormalsChange(e ? modernCammy : normalsCammy)
+    setTrackControl(e)
+    if (e) {
+      setNormalsChange(modernImageCammy)
+      if (currIcon === 'In-game Icons') {
+        setNormalsChange(modernImageCammy)
+      } else {
+        setNormalsChange(modernCammy)
+      }
+    } else {
+      if (currIcon === 'In-game Icons') {
+        setNormalsChange(normalsImageCammy)
+      } else {
+        setNormalsChange(normalsCammy)
+      }
+    }
+  }
+
+  const normalsToImage = (e: any) => {
+    setCurrIcon(e)
+    if (trackControl) {
+      if (e === 'In-game Icons') {
+        setNormalsChange(modernImageCammy)
+      } else {
+        setNormalsChange(modernCammy)
+      }
+    } else {
+      if (e === 'In-game Icons') {
+        setNormalsChange(normalsImageCammy)
+      } else {
+        setNormalsChange(normalsCammy)
+      }
+    }
   }
 
   if (Array.isArray(data)) {
@@ -55,6 +90,7 @@ function RouteComponent() {
         combo={comboData}
         oki={okiData}
         control={(e) => controlScheme(e)}
+        normalsToImage={(e) => normalsToImage(e)}
       />
     </div>
   )

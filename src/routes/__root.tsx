@@ -16,7 +16,7 @@ import { getUser } from '@/services/auth.api'
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
 }>()({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async () => {
     const authState = await getUser()
     return { authState }
   },

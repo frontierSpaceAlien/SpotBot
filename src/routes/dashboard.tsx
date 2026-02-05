@@ -6,7 +6,7 @@ import CommunityResource from '@/components/CommunityResource'
 
 export const Route = createFileRoute('/dashboard')({
   component: RouteComponent,
-  beforeLoad: async ({ context }) => {
+  beforeLoad: ({ context }) => {
     if (!context.authState.isAuthenticated) {
       throw redirect({ to: '/' })
     }
